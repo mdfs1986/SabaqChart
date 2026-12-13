@@ -2,6 +2,37 @@
 <html lang="ur" dir="rtl">
 <head>
 <meta charset="utf-8">
+<!-- DATE-LOCK: page stays locked until OPEN_AT (1 Jan 2027, 00:00 IST). Remove this block to unlock. -->
+<style id="dl-hide">html{visibility:hidden}</style>
+<script>
+(function(){
+var OPEN_AT=Date.parse('2027-01-01T00:00:00+05:30');
+function lockPage(){
+  try{window.stop()}catch(e){}
+  var de=document.documentElement;
+  de.setAttribute('lang','ur');de.setAttribute('dir','ltr');
+  de.innerHTML='<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Locked</title>'
+  +'<style>html{visibility:visible!important}body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#faf6ea;color:#1d2b26;font-family:system-ui,sans-serif;text-align:center;padding:24px;box-sizing:border-box}'
+  +'.b{max-width:420px}.i{font-size:64px}h1{color:#0f5c4a;margin:.3em 0}p{line-height:1.8;margin:.4em 0}#c{margin-top:18px;font-size:22px;color:#b8923a;font-weight:700}</style></head>'
+  +'<body><div class="b"><div class="i">&#128274;</div><h1>یہ صفحہ ابھی بند ہے</h1><p>یہ ۱ جنوری ۲۰۲۷ کو کھلے گا</p>'
+  +'<h1 style="font-size:22px">This page is locked</h1><p>It opens on 1 January 2027</p><div id="c"></div></div></body>';
+  function u(){var s=Math.max(0,Math.floor((OPEN_AT-Date.now())/1000)),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),c=document.getElementById('c');if(c)c.textContent=d+'d '+h+'h '+m+'m';if(s<=0)location.reload()}
+  u();setInterval(u,30000);
+}
+if(Date.now()<OPEN_AT){lockPage();return}
+// Device clock says open: double-check against the server clock (in case the device clock was moved forward)
+var st=document.getElementById('dl-hide');
+function show(){if(st&&st.parentNode)st.parentNode.removeChild(st)}
+try{
+  fetch(location.href,{method:'HEAD',cache:'no-store'}).then(function(r){
+    var sd=Date.parse(r.headers.get('date')||'');
+    if(sd&&sd<OPEN_AT){lockPage()}else{show()}
+  }).catch(show);
+  setTimeout(show,2500);
+}catch(e){show()}
+})();
+</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>معمولات و اسباق چارٹ ۱ تا ۱۶ | Maamulaat &amp; Asbaaq Chart 1 to Chart 16</title>
 <meta property="og:title" content="معمولات و اسباق چارٹ ۱ تا ۱۶&#10;Maamulaat &amp; Asbaaq Chart 1 to Chart 16">
